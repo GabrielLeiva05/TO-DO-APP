@@ -147,7 +147,7 @@ body {
 }
 
 .empty-image{
-    max-width: 200px;
+    max-width: 300px;
     height: auto;
 }
 
@@ -236,4 +236,28 @@ body {
 
 .task-buttons .delete-btn{
     background: #ff6f91;
+}
+
+/*Media Queries para Responsive*/
+
+@media (max-width: 600px){
+    .container{
+        margin: 0 20px;
+        padding: 0 10px;
+    }
+
+    .todo-app{
+        padding: 1.5rem;
+        gap: 20px;
+    }
+
+    #numbers{
+        width: 60px;
+        height: 60px;
+        font-size: 1rem;
+    }
+
+    .input-area input{
+        font-size: 1rem;
+    }
 }
