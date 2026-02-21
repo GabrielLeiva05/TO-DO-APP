@@ -3,8 +3,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const addTaskBtn = document.getElementById('submit-task-btn');
     const taskList = document.getElementById('task-list');
     const emptyImage = document.querySelector('.empty-image');
-    const todosContainer = document.querySelector('todo-container');
+    const todosContainer = document.querySelector('.todo-container');
     const form = document.querySelector('form');
+    const progressbar = document.getElementById('progress');
+    const progressNumbers = document.getElementById('numbers');
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -16,7 +18,19 @@ document.addEventListener('DOMContentLoaded', () => {
         todosContainer.style.display = taskList.children.length > 0 ? '100%' : '50%'
     };
 
-    const addTask = (text, completed=false) => {
+    const updateProgress = (checkCompletion = true) => {
+        const totalTasks = taskList.children.length;
+        const completedTasks = taskList.querySelectorAll('.checkbox:checked').length;
+
+        progressbar.style.width = totalTasks ? `${(completedTasks / totalTasks) * 100}%` : '0%'; 
+        progressNumbers.textContent = `${completedTasks} / ${totalTasks}`;
+
+        if (checkCompletion && totalTasks > 0 && completedTasks === totalTasks) {
+            launchConfetti();
+        }
+    };
+
+    const addTask = (text, completed=false, checkCompletion = true) => {
         const taskText = text || taskInput.value.trim();
         if(!taskText) {
             return;
@@ -49,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
             editBtn.disabled = isChecked;
             editBtn.style.opacity = isChecked ? '0.5' : '1';
             editBtn.style.pointerEvents = isChecked ? 'none' : 'auto';
+            updateProgress();
         });
 
         editBtn.addEventListener('click', () => {
@@ -56,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 taskInput.value = li.querySelector('span').textContent;
                 li.remove();
                 toggleEmptyState();
+                updateProgress(false);
             }
         });
 
@@ -63,11 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
         li.querySelector('.delete-btn').addEventListener('click', () => {
             li.remove();
             toggleEmptyState();
+            updateProgress();
         });
 
         taskList.appendChild(li);
         taskInput.value = '';
         toggleEmptyState();
+        updateProgress(checkCompletion);
     };
 
     addTaskBtn.addEventListener('click', () => addTask());
@@ -78,3 +96,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+const launchConfetti = () => {
+    const count = 200,
+    defaults = {
+        origin: { y: 0.7 },
+    };
+
+    function fire(particleRatio, opts) {
+    confetti(
+        Object.assign({}, defaults, opts, {
+        particleCount: Math.floor(count * particleRatio),
+        })
+    );
+    }
+
+    fire(0.25, {
+    spread: 26,
+    startVelocity: 55,
+    });
+
+    fire(0.2, {
+    spread: 60,
+    });
+
+    fire(0.35, {
+    spread: 100,
+    decay: 0.91,
+    scalar: 0.8,
+    });
+
+    fire(0.1, {
+    spread: 120,
+    startVelocity: 25,
+    decay: 0.92,
+    scalar: 1.2,
+    });
+
+    fire(0.1, {
+    spread: 120,
+    startVelocity: 45,
+    });
+};

@@ -11,6 +11,17 @@
     <div class="container">
         <div class="todo-app">
             <h1>TO-DO APP</h1>
+            <div class="stat-container">
+                <div class="details">
+                    <h3>Vamos que se puede!</h3>
+                    <div id="progressbar">
+                        <div id="progress"></div>
+                    </div>
+                </div>
+                <div class="stats-number">
+                    <p id="numbers">0 / 0</p>
+                </div>
+            </div>
             <form class="input-area">
                 <input type="text" id="task-input" placeholder="Añade una nueva tarea...">
                 <button type="submit" id="submit-task-btn"><i class="fa-solid fa-plus"></i></button>
@@ -23,4 +34,5 @@
     </div>
 </body>
 <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
 </html>
